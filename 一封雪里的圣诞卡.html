@@ -134,7 +134,8 @@ body .controls :is(button,.file-button){
   border-radius:10px;background:transparent;color:inherit;letter-spacing:.05em;
 }
 body .controls :is(button,.file-button):hover,body .controls button[aria-pressed=true]{background:#ffe3b21c;color:#ffdc97}
-.controls #writeWish{border-top:1px solid #ffddaa26;border-radius:0;margin-top:4px}
+body .controls #shareCardMenu{background:#ffe3b214;color:#ffe6a8;font-weight:600;margin-top:4px}
+body .controls #shareCardMenu:hover{background:#ffe3b22b}
 .controls #cam{order:3}
 .controls #homeView{order:4}
 .controls #packSnow:disabled{display:none}
@@ -277,6 +278,7 @@ body.film-view :is(#snowUndo,#snowRemove),#snowRemove[hidden],#snowUndo[hidden]{
   <button id="homeView" type="button">回到起点</button>
   <button id="resetSnow"  type="button" hidden>铺回新雪</button>
   <button id="closeCard" type="button" hidden>合上贺卡</button>
+  <button id="shareCardMenu" type="button" aria-haspopup="dialog" aria-controls="shareGuide">发给朋友</button>
   <button id="writeWish" type="button">写祝福</button>
   <label class="file-button">换照片<input id="photos" type="file" multiple accept="image/*" aria-label="换照片"></label>
 </div>
@@ -368,6 +370,7 @@ function startVillage() {
   const wishTo=document.querySelector('#wishTo');
   const wishMessage=document.querySelector('#wishMessage');
   const wishButton=document.querySelector('#writeWish');
+  const shareMenuButton=document.querySelector('#shareCardMenu');
   const wishDownload=document.querySelector('#exportWish');
   let exportedPhotos=wish.photos;
 
@@ -377,6 +380,7 @@ function startVillage() {
   }
 
   wishButton.hidden=wish.recipient;
+  shareMenuButton.hidden=wish.recipient;
   if(wish.recipient)document.querySelector('.file-button').hidden=true;
   wishButton.addEventListener('click',()=>{
     wishTo.value=wish.to;wishMessage.value=wish.message;
@@ -384,7 +388,6 @@ function startVillage() {
   });
   document.querySelector('#saveWish').addEventListener('click',updateWishFromForm);
   function packRecipient(){
-    updateWishFromForm();
     const data=JSON.stringify({...wish,photos:exportedPhotos,recipient:true}).replace(/</g,'\\u003c');
     const payload=cardTemplate.replace(/(<script\b[^>]*\bid="wishData"[^>]*>)[^<]*/,(_,tag)=>tag+data);
     return new Blob([payload],{type:'text/html;charset=utf-8'});
@@ -397,7 +400,10 @@ function startVillage() {
     wishEditor.close();
     setTimeout(()=>URL.revokeObjectURL(url),10000);
   }
-  wishDownload.addEventListener('click',downloadRecipient);
+  wishDownload.addEventListener('click',()=>{
+    updateWishFromForm();
+    downloadRecipient();
+  });
   const shareGuide=document.querySelector('#shareGuide');
   const publishGift=document.querySelector('#publishGift');
   const publishStatus=document.querySelector('#publishStatus');
@@ -405,7 +411,9 @@ function startVillage() {
   const publishedGiftUrl=document.querySelector('#publishedGiftUrl');
   const claimGift=document.querySelector('#claimGift');
 
+  shareMenuButton.addEventListener('click',()=>shareGuide.showModal());
   document.querySelector('#shareOwnCard').addEventListener('click',()=>{
+    updateWishFromForm();
     shareGuide.showModal();
   });
   document.querySelector('#downloadShareGift').addEventListener('click',downloadRecipient);
@@ -448,7 +456,7 @@ function startVillage() {
   document.querySelector('#copyGiftUrl').addEventListener('click',async()=>{
     try{
       await navigator.clipboard.writeText(publishedGiftUrl.value);
-      publishStatus.textContent='已复制链接，打开微信粘贴发送。';
+      publishStatus.textContent='已复制链接，可以粘贴发给朋友。';
     }catch{
       publishedGiftUrl.select();
       publishStatus.textContent='链接已选中，请复制后发给朋友。';

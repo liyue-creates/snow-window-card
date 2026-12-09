@@ -19,7 +19,7 @@
 
 ## 分享贺卡
 
-在编辑好的贺卡中打开「写祝福」，点「发给朋友 → 生成 24 小时链接」。当前场景、照片和信会一起发布到 Beacon。复制生成的网址即可通过微信等渠道发送。临时链接无需注册，拿到网址的人可以查看。[Beacon 分享说明](https://beacon.host/guides/share-html-file-as-link)
+在贺卡右下角打开菜单，直接点「发给朋友 → 生成 24 小时链接」。当前场景、照片和已保存的信会一起发布到 Beacon。点「复制链接」即可把网址发给收件人。临时链接无需注册，拿到网址的人可以查看。[Beacon 分享说明](https://beacon.host/guides/share-html-file-as-link)
 
 需要保留同一个网址，可通过「认领并保留链接」在 Beacon 用自己的邮箱认领。也可以展开「自行发布长期链接」，下载成品 HTML，拖入 Cloudflare Drop，再在 60 分钟内用自己的账号认领。发给收件人的是能打开贺卡的预览网址，认领入口请自己保管。[Cloudflare Drop](https://www.cloudflare.com/drop/)
 
